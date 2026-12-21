@@ -17,6 +17,23 @@ public final class ProgressionTest {
             check(spent.value(stat) == 1, "allocation: " + stat);
         }
         check(spent.points() == 4 && leveled.points() == 9, "spending is immutable");
+        Progression largeAward = start.gainXp(1_000_000, 1, 1_000_000);
+        check(largeAward.level() == 1_000_001 && largeAward.xp() == 0
+                && largeAward.points() == Integer.MAX_VALUE, "permitted settings cannot overflow points");
+        Progression nearPointLimit = new Progression(2, 99, Integer.MAX_VALUE - 1, 1, 2, 3, 4, 5);
+        Progression fullPoints = nearPointLimit.gainXp(1, 100, 3);
+        check(fullPoints.equals(new Progression(3, 0, Integer.MAX_VALUE, 1, 2, 3, 4, 5)),
+                "point limit preserves level and allocated stats");
+        Progression nearLevelLimit = new Progression(Integer.MAX_VALUE - 1, 9, 5, 1, 2, 3, 4, 5);
+        Progression fullLevel = nearLevelLimit.gainXp(1_000_000, 10, 3);
+        check(fullLevel.equals(new Progression(Integer.MAX_VALUE, 0, 8, 1, 2, 3, 4, 5)),
+                "level limit awards points only for levels actually gained");
+        check(fullLevel.gainXp(1_000_000, 1, 1_000_000).equals(fullLevel),
+                "XP at the level limit cannot award more points");
+        Progression largeTotal = new Progression(1, Integer.MAX_VALUE, 0, 0, 0, 0, 0, 0)
+                .gainXp(1_000_000, 1_000_000, 1);
+        check(largeTotal.level() == 2149 && largeTotal.xp() == 483647 && largeTotal.points() == 2148,
+                "saved XP plus award uses wide arithmetic");
         expectIllegalState(() -> start.allocate(Stat.MIGHT));
         try {
             start.gainXp(-1, 100, 3);

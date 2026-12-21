@@ -47,8 +47,14 @@ tasks.register('progressionTest', JavaExec) {
     mainClass = 'io.github.na3cy.fenrir.stats.ProgressionTest'
 }
 
+tasks.register('statModifiersTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'io.github.na3cy.fenrir.stats.StatModifiersTest'
+}
+
 tasks.named('check') {
-    dependsOn progressionTest
+    dependsOn progressionTest, statModifiersTest
 }
 
 tasks.named('test') {

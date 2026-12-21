@@ -22,7 +22,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -123,12 +122,8 @@ public final class ProgressionSystem {
             };
             AttributeInstance instance = player.getAttribute(attribute);
             if (instance != null) {
-                ResourceLocation modifierId = id("stat/" + stat.name().toLowerCase(Locale.ROOT));
                 double bonus = state.value(stat) * config.bonuses().get(stat);
-                instance.removeModifier(modifierId);
-                if (bonus > 0) {
-                    instance.addTransientModifier(new AttributeModifier(modifierId, bonus, AttributeModifier.Operation.ADD_VALUE));
-                }
+                StatModifiers.apply(instance, stat, bonus);
             }
         }
         if (player.getHealth() > player.getMaxHealth()) {

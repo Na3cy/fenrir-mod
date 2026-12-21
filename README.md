@@ -2,7 +2,7 @@
 
 An original Fabric mod that adds a progression layer to the [fenrir-pack](https://github.com/Na3cy/fenrir-pack) modpack: a Mechanism window, levels and stats, ranks F to S, timed Rifts, a daily quest and Shades. Working codename; the public name is not final.
 
-Status: early progression prototype. Player level, XP and stat allocation are implemented on the server. The Mechanism screen is implemented; in-game verification is pending.
+Status: early progression prototype. The P2 gameplay gate passed: player level, XP, stat allocation and the Mechanism screen were verified in-game.
 
 ## Versions
 
@@ -35,7 +35,11 @@ To start a test game or test server with the mod loaded, run `./gradlew runClien
 - Operators can use `/fenrir grantxp <player> <amount>` to test leveling. Hostile mob kills award progression XP.
 - Default balance is in `src/main/resources/fenrir-defaults.properties`. Override individual settings in `config/fenrir.properties` on the server and restart.
 
-The initial bonuses are attack damage, movement speed, entity interaction range, luck and maximum health, respectively. All values and mappings are provisional until gameplay testing. Player data is stored in a persistent Fabric attachment and copied on death.
+The initial bonuses are attack damage, movement speed, entity interaction range, luck and maximum health, respectively. Player data is stored in a persistent Fabric attachment and copied on death.
+
+P2 playtesting verified leveling (100 XP resulted in level 2 and three points), Might allocation (attack damage increased from 1.0 to 1.25), progression persistence through reconnect and controlled death/respawn, and 10 XP from a hostile mob kill. The other four stat modifiers have not been independently measured in-game; initial balance remains provisional.
+
+Levels and unspent points are capped at the existing storage limit (2,147,483,647). Excess points and XP earned at the level cap are discarded rather than overflowing.
 
 ## Acknowledgements
 

@@ -17,9 +17,12 @@ public record Progression(int level, int xp, int points, int might, int agility,
             throw new IllegalArgumentException("Invalid XP or leveling settings");
         }
         long total = (long) xp + amount;
-        long levels = total / xpPerLevel;
-        return new Progression(Math.toIntExact(level + levels), (int) (total % xpPerLevel),
-                Math.toIntExact(points + levels * pointsPerLevel), might, agility, perception, intellect, vitality);
+        // Keep the existing int-based save format, including at the limits.
+        long levels = Math.min(total / xpPerLevel, (long) Integer.MAX_VALUE - level);
+        int newLevel = (int) (level + levels);
+        int newXp = newLevel == Integer.MAX_VALUE ? 0 : (int) (total % xpPerLevel);
+        int newPoints = (int) Math.min(Integer.MAX_VALUE, points + levels * pointsPerLevel);
+        return new Progression(newLevel, newXp, newPoints, might, agility, perception, intellect, vitality);
     }
 
     public Progression allocate(Stat stat) {
