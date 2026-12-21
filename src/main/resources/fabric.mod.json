@@ -16,6 +16,9 @@
 	"entrypoints": {
 		"main": [
 			"io.github.na3cy.fenrir.Fenrir"
+		],
+		"client": [
+			"io.github.na3cy.fenrir.client.FenrirClient"
 		]
 	},
 	"depends": {

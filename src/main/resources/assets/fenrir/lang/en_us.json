@@ -1,0 +1,11 @@
+{
+  "key.fenrir.mechanism": "Open Mechanism",
+  "screen.fenrir.mechanism": "Mechanism",
+  "screen.fenrir.level": "Level %s | XP %s",
+  "screen.fenrir.points": "Unspent points: %s",
+  "stat.fenrir.might": "Might: %s (+1)",
+  "stat.fenrir.agility": "Agility: %s (+1)",
+  "stat.fenrir.perception": "Perception: %s (+1)",
+  "stat.fenrir.intellect": "Intellect: %s (+1)",
+  "stat.fenrir.vitality": "Vitality: %s (+1)"
+}

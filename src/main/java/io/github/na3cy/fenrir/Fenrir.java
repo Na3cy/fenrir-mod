@@ -1,5 +1,6 @@
 package io.github.na3cy.fenrir;
 
+import io.github.na3cy.fenrir.stats.ProgressionSystem;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +15,7 @@ public class Fenrir implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ProgressionSystem.register();
 		LOGGER.info("Fenrir loaded");
 	}
 }

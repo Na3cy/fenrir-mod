@@ -39,3 +39,19 @@ jar {
 		rename { "${it}_fenrir" }
 	}
 }
+
+// Run the pure progression checks without starting Minecraft or adding a test dependency.
+tasks.register('progressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'io.github.na3cy.fenrir.stats.ProgressionTest'
+}
+
+tasks.named('check') {
+    dependsOn progressionTest
+}
+
+tasks.named('test') {
+    // The dependency-free progression checks run through progressionTest instead.
+    failOnNoDiscoveredTests = false
+}
