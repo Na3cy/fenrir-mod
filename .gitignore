@@ -1,0 +1,36 @@
+# Gradle and build output
+.gradle/
+build/
+out/
+classes/
+
+# IDE folders
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+bin/
+.classpath
+.project
+
+# Dev run folder: holds test worlds, logs, options and player data
+run/
+
+# Never commit game data, player data or personal files
+world/
+saves/
+logs/
+crash-reports/
+screenshots/
+*.log
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

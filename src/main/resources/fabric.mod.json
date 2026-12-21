@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "fenrir",
+	"version": "${version}",
+	"name": "Fenrir",
+	"description": "A progression layer for a Fabric modpack: levels, stats, ranks, Rifts and Shades.",
+	"authors": [
+		"Na3cy"
+	],
+	"contact": {
+		"sources": "https://github.com/Na3cy/fenrir-mod",
+		"issues": "https://github.com/Na3cy/fenrir-mod/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.na3cy.fenrir.Fenrir"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.21.10",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
