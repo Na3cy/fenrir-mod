@@ -41,10 +41,6 @@ P2 playtesting verified leveling (100 XP resulted in level 2 and three points), 
 
 Levels and unspent points are capped at the existing storage limit (2,147,483,647). Excess points and XP earned at the level cap are discarded rather than overflowing.
 
-## Acknowledgements
-
-Development has been assisted by Anthropic's Claude and OpenAI's ChatGPT.
-
 ## License
 
 [MIT](LICENSE).
