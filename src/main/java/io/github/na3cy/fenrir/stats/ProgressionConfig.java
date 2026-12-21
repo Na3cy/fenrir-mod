@@ -27,10 +27,19 @@ record ProgressionConfig(int xpPerLevel, int pointsPerLevel, int xpPerHostileKil
         } catch (IOException error) {
             throw new IllegalStateException("Could not read Fenrir progression configuration", error);
         }
+        return parse(properties);
+    }
+
+    static ProgressionConfig parse(Properties properties) {
         Map<Stat, Double> bonuses = new EnumMap<>(Stat.class);
         for (Stat stat : Stat.values()) {
             String key = "bonus." + stat.name().toLowerCase(Locale.ROOT);
-            double bonus = Double.parseDouble(properties.getProperty(key));
+            double bonus;
+            try {
+                bonus = Double.parseDouble(properties.getProperty(key, ""));
+            } catch (NumberFormatException error) {
+                throw new IllegalArgumentException("Invalid Fenrir setting: " + key, error);
+            }
             if (!Double.isFinite(bonus) || bonus < 0 || bonus > 100) {
                 throw new IllegalArgumentException("Invalid Fenrir setting: " + key);
             }
@@ -41,7 +50,12 @@ record ProgressionConfig(int xpPerLevel, int pointsPerLevel, int xpPerHostileKil
     }
 
     private static int positive(Properties properties, String key) {
-        int value = Integer.parseInt(properties.getProperty(key));
+        int value;
+        try {
+            value = Integer.parseInt(properties.getProperty(key, ""));
+        } catch (NumberFormatException error) {
+            throw new IllegalArgumentException("Invalid Fenrir setting: " + key, error);
+        }
         if (value < 1 || value > 1_000_000) {
             throw new IllegalArgumentException("Invalid Fenrir setting: " + key);
         }
